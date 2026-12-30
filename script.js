@@ -1,302 +1,127 @@
-/**
- * Portfolio JavaScript - Kapil Singha Ethun
- * Pure Vanilla JavaScript implementation with no external framework dependencies.
- */
-
 (function () {
   'use strict';
+  const { Cell, Stage, Sea, clamp } = window.Lattice;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#year').textContent = new Date().getFullYear();
 
-  // Check user preference for reduced motion
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // DOM Elements
-  const header = document.getElementById('header');
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  const mobileCloseBtn = document.getElementById('mobileCloseBtn');
-  const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
-  const navLinks = document.querySelectorAll('.nav-link, .mobile-link');
-  const floatingTopBtn = document.getElementById('floatingTopBtn');
-  const backToTopBtn = document.getElementById('backToTopBtn');
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
-  const copyToast = document.getElementById('copyToast');
-  const currentYearSpan = document.getElementById('currentYear');
-
-  // Dynamic Year in Footer
-  if (currentYearSpan) {
-    currentYearSpan.textContent = new Date().getFullYear();
+  /* Menu */
+  const toggle = $('#menuToggle'), menu = $('#menu');
+  function setMenu(open) {
+    root.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.inert = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
   }
+  $$('nav a', menu).forEach((a, i) => { a.style.setProperty('--i', i); a.addEventListener('click', () => setMenu(false)); });
+  toggle.addEventListener('click', () => setMenu(!root.classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('open')) { setMenu(false); toggle.focus(); } });
+  matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
-  /* ==========================================================================
-     01. Mobile Navigation Drawer Handling
-     ========================================================================== */
-  function openMobileNav() {
-    if (!mobileNav) return;
-    mobileNav.classList.add('open');
-    mobileNav.setAttribute('aria-hidden', 'false');
-    if (menuToggle) {
-      menuToggle.setAttribute('aria-expanded', 'true');
-    }
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeMobileNav() {
-    if (!mobileNav) return;
-    mobileNav.classList.remove('open');
-    mobileNav.setAttribute('aria-hidden', 'true');
-    if (menuToggle) {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.focus();
-    }
-    document.body.style.overflow = '';
-  }
-
-  if (menuToggle) {
-    menuToggle.addEventListener('click', function (e) {
-      e.preventDefault();
-      const isOpen = mobileNav && mobileNav.classList.contains('open');
-      if (isOpen) {
-        closeMobileNav();
-      } else {
-        openMobileNav();
-      }
-    });
-  }
-
-  if (mobileCloseBtn) {
-    mobileCloseBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      closeMobileNav();
-    });
-  }
-
-  if (mobileNavBackdrop) {
-    mobileNavBackdrop.addEventListener('click', closeMobileNav);
-  }
-
-  // Close mobile drawer on Escape key
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && mobileNav && mobileNav.classList.contains('open')) {
-      closeMobileNav();
-    }
+  /* Copy email */
+  const copy = $('#copyEmail');
+  let copyTimer;
+  copy.addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(copy.dataset.email); } catch (e) { ok = false; }
+    copy.textContent = ok ? 'Copied' : 'Press and hold';
+    copy.classList.toggle('done', ok);
+    $('#live').textContent = ok ? 'Email address copied' : 'Could not copy. Select the address instead.';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copy.textContent = 'Copy'; copy.classList.remove('done'); }, 2200);
   });
 
-  /* ==========================================================================
-     02. Smooth Navigation & Link Click Handling
-     ========================================================================== */
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#' || !targetId) return;
+  /* Reveals */
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -9% 0px', threshold: .08 });
+  $$('.rise, .mask').forEach(el => seen.observe(el));
+  const cards = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: '-6% 0px -10% 0px', threshold: .12 });
+  $$('.card').forEach(el => cards.observe(el));
 
-      const targetEl = document.querySelector(targetId);
-      if (targetEl) {
-        e.preventDefault();
+  /* Lead paragraph lights up word by word */
+  const lead = $('#lead');
+  let words = [];
+  if (!still) {
+    lead.innerHTML = lead.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+    words = $$('span', lead);
+  }
 
-        // Close mobile drawer if open
-        if (mobileNav && mobileNav.classList.contains('open')) {
-          closeMobileNav();
-        }
+  /* Page measurements: read once per layout change, never while scrolling */
+  const el = { header: $('#header'), cell: $('#cell'), arch: $('.arch'), track: $('#track'), research: $('#research'), lower: $('.lower') };
+  const panels = $$('.panel'), ticks = $$('.ticks i'), links = $$('.pill a'), dot = $('.pill-dot');
+  const sections = $$('section[id]');
+  let M = {}, vh = innerHeight, y = scrollY;
+  const box = e => { const r = e.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; };
+  function measure() {
+    vh = innerHeight;
+    M = { lead: box(lead), track: box(el.track), research: box(el.research), lower: box(el.lower), cell: box(el.cell), panels: panels.map(box), sections: sections.map(box), links: links.map(a => [a.offsetLeft, a.offsetWidth]) };
+    active = null;
+  }
 
-        // Smooth scroll to target
-        targetEl.scrollIntoView({
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
-          block: 'start'
-        });
-
-        // Set URL hash without jumping
-        if (history.pushState) {
-          history.pushState(null, '', targetId);
-        }
-      }
-    });
-  });
-
-  /* ==========================================================================
-     03. Header Scroll Styling & Floating Back-to-Top Button
-     ========================================================================== */
-  function handleScroll() {
-    const scrollPos = window.scrollY || document.documentElement.scrollTop;
-
-    // Header blur/compact state
-    if (header) {
-      if (scrollPos > 30) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
+  let active = null;
+  function nav() {
+    let cur = 0;
+    M.sections.forEach((s, i) => { if (s.top <= y + vh * .4) cur = i; });
+    const id = sections[cur].id;
+    if (id !== active) {
+      active = id;
+      const i = links.findIndex(a => a.hash === '#' + id);
+      links.forEach((a, j) => { a.classList.toggle('on', i === j); i === j ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+      if (i >= 0) { dot.style.transform = `translateX(${M.links[i][0]}px)`; dot.style.width = M.links[i][1] + 'px'; } else dot.style.width = 0;
     }
+    el.header.classList.toggle('moved', y > 60);
+    const r = M.research;
+    root.classList.toggle('on-dark', y + 40 > r.top && y + 40 < r.top + r.h && !root.classList.contains('open'));
+  }
 
-    // Floating back to top button visibility
-    if (floatingTopBtn) {
-      if (scrollPos > 400) {
-        floatingTopBtn.classList.add('visible');
-      } else {
-        floatingTopBtn.classList.remove('visible');
-      }
+  /* Scenes */
+  const cell = new Cell($('.cell-back'), $('.cell-front'), $('.arch')), stage = new Stage($('#stage')), sea = new Sea($('#sea'));
+  const v = { t: 0, set: 0, out: 0, rail: 0, mx: 0, my: 0 };
+  let mx = 0, my = 0, lit = -1;
+  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+
+  const start = performance.now();
+  let last = start;
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, .1), time = (now - start) / 1000;
+    last = now;
+    y = scrollY;
+    // frame-rate independent easing: same softness at 60 and 120 Hz
+    const soft = still ? 1 : 1 - Math.exp(-dt * 7);
+    const to = (k, goal) => { v[k] += (goal - v[k]) * soft; if (Math.abs(goal - v[k]) < .0004) v[k] = goal; return v[k]; };
+    const near = b => b.top < y + vh && b.top + b.h > y;
+    nav();
+    to('mx', mx); to('my', my);
+
+    if (near({ top: M.cell.top - 80, h: M.cell.h + 160 })) {
+      const out = to('out', clamp((y - Math.max(0, M.cell.top - vh * .08)) / (vh * .8)));
+      cell.draw(still ? 0 : time, still ? 9 : time, out, v.mx, v.my);
+      if (!still) { el.arch.style.transform = `translate3d(0,${(out * 40).toFixed(1)}px,0)`; el.arch.style.setProperty('--py', `${(-out * 10).toFixed(2)}%`); }
     }
-  }
-
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  // Initial check on page load
-  handleScroll();
-
-  /* ==========================================================================
-     04. Back to Top Buttons
-     ========================================================================== */
-  function scrollToTop() {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth'
-    });
-  }
-
-  if (floatingTopBtn) {
-    floatingTopBtn.addEventListener('click', scrollToTop);
-  }
-
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', scrollToTop);
-  }
-
-  /* ==========================================================================
-     05. Active Section Scrollspy (IntersectionObserver)
-     ========================================================================== */
-  const trackedSections = document.querySelectorAll('section[id]');
-
-  if ('IntersectionObserver' in window && trackedSections.length > 0) {
-    const sectionObserverOptions = {
-      root: null,
-      rootMargin: '-20% 0px -60% 0px',
-      threshold: 0
-    };
-
-    const sectionObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          const currentId = entry.target.getAttribute('id');
-          updateActiveNavLinks(currentId);
-        }
-      });
-    }, sectionObserverOptions);
-
-    trackedSections.forEach(function (section) {
-      sectionObserver.observe(section);
-    });
-  }
-
-  function updateActiveNavLinks(activeSectionId) {
-    navLinks.forEach(function (link) {
-      const navTarget = link.getAttribute('data-nav') || link.getAttribute('href').replace('#', '');
-      if (navTarget === activeSectionId) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
-  }
-
-  /* ==========================================================================
-     06. Scroll Reveal Animations (IntersectionObserver)
-     ========================================================================== */
-  const revealElements = document.querySelectorAll('.reveal-item');
-
-  if (prefersReducedMotion) {
-    // If reduced motion is preferred, reveal all items immediately
-    revealElements.forEach(function (el) {
-      el.classList.add('is-revealed');
-    });
-  } else if ('IntersectionObserver' in window && revealElements.length > 0) {
-    const revealObserver = new IntersectionObserver(function (entries, observer) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          // Once revealed, unobserve to free resources
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      root: null,
-      rootMargin: '0px 0px -60px 0px',
-      threshold: 0.12
-    });
-
-    revealElements.forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  } else {
-    // Fallback for older browsers
-    revealElements.forEach(function (el) {
-      el.classList.add('is-revealed');
-    });
-  }
-
-  /* ==========================================================================
-     07. Copy Email Interaction with Feedback
-     ========================================================================== */
-  if (copyEmailBtn) {
-    let toastTimeout = null;
-
-    copyEmailBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      const email = this.getAttribute('data-email') || 'kapilsingha556@gmail.com';
-      const btnText = this.querySelector('.btn-text');
-      const originalText = btnText ? btnText.textContent : 'Copy';
-
-      function onCopySuccess() {
-        // Change button label
-        if (btnText) {
-          btnText.textContent = 'Copied!';
-        }
-        copyEmailBtn.style.backgroundColor = 'var(--accent-olive)';
-        copyEmailBtn.style.color = 'var(--text-light)';
-
-        // Show toast
-        if (copyToast) {
-          copyToast.classList.add('show');
-          if (toastTimeout) clearTimeout(toastTimeout);
-          toastTimeout = setTimeout(function () {
-            copyToast.classList.remove('show');
-            if (btnText) btnText.textContent = originalText;
-            copyEmailBtn.style.backgroundColor = '';
-            copyEmailBtn.style.color = '';
-          }, 2800);
-        } else {
-          setTimeout(function () {
-            if (btnText) btnText.textContent = originalText;
-            copyEmailBtn.style.backgroundColor = '';
-            copyEmailBtn.style.color = '';
-          }, 2800);
-        }
-      }
-
-      // Clipboard API
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(onCopySuccess).catch(function () {
-          fallbackCopyText(email, onCopySuccess);
-        });
-      } else {
-        fallbackCopyText(email, onCopySuccess);
-      }
-    });
-  }
-
-  function fallbackCopyText(text, callback) {
-    const tempInput = document.createElement('textarea');
-    tempInput.value = text;
-    tempInput.setAttribute('readonly', '');
-    tempInput.style.position = 'absolute';
-    tempInput.style.left = '-9999px';
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    try {
-      document.execCommand('copy');
-      if (typeof callback === 'function') callback();
-    } catch (err) {
-      console.error('Fallback copy failed: ', err);
+    if (words.length && near(M.lead)) {
+      const n = Math.round(clamp((y + vh * .84 - M.lead.top) / (M.lead.h + vh * .3)) * words.length);
+      if (n !== lit) { words.forEach((w, i) => w.classList.toggle('lit', i < n)); lit = n; }
     }
-    document.body.removeChild(tempInput);
+    if (near(M.track)) el.track.style.setProperty('--p', to('rail', clamp((y + vh * .62 - M.track.top) / M.track.h)).toFixed(4));
+    if (near(M.research)) {
+      const mid = y + vh / 2, c = M.panels.map(p => p.top + p.h / 2);
+      const goal = clamp((mid - c[0]) / (c[1] - c[0]), 0, 3);
+      const from = M.research.top - vh * .3, set = clamp((y - from) / (M.panels[0].top - vh * .25 - from));
+      stage.draw(still ? 0 : time, to('t', still ? Math.round(goal) : goal), to('set', still ? 1 : set), v.mx, v.my);
+      M.panels.forEach((p, i) => ticks[i].style.setProperty('--f', clamp((mid - p.top) / p.h).toFixed(3)));
+    }
+    if (near(M.lower)) sea.draw(still ? 0 : time);
+    if (!still) requestAnimationFrame(frame);
   }
 
+  let rz;
+  function relayout() { cell.resize(); stage.resize(); sea.resize(); measure(); if (still) frame(performance.now()); }
+  new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(relayout, 80); }).observe(document.body);
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(relayout, 80); });
+  measure();
+  requestAnimationFrame(frame);
+  if (still) addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
 })();
-

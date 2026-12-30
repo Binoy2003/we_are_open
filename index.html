@@ -2,954 +2,244 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-
-  <!-- Primary Meta Tags -->
-  <title>Kapil Singha Ethun | Materials Science & Engineering</title>
-  <meta name="title" content="Kapil Singha Ethun | Materials Science & Engineering">
-  <meta name="description" content="Personal academic and research portfolio of Kapil Singha Ethun, Materials Science & Engineering student at the University of Rajshahi. Exploring polymeric materials and biosensor research.">
-  <meta name="keywords" content="Kapil Singha Ethun, Materials Science, University of Rajshahi, Polymers, Biosensors, Research, Engineering Student">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kapil Singha Ethun | Materials Science &amp; Engineering</title>
+  <meta name="description" content="Research portfolio of Kapil Singha Ethun, a 4th year B.Sc. student in Materials Science and Engineering at the University of Rajshahi. Interests: computational materials science, density functional theory, functional materials, photovoltaics and energy storage.">
   <meta name="author" content="Kapil Singha Ethun">
   <meta name="theme-color" content="#F2F2EC">
 
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kapilsinghaethun.me/">
-  <meta property="og:title" content="Kapil Singha Ethun | Materials Science & Engineering">
-  <meta property="og:description" content="Academic portfolio of Kapil Singha Ethun, Materials Science & Engineering student at the University of Rajshahi. Exploring polymeric materials and biosensor technologies.">
-  <meta property="og:image" content="resources/profile.jpg">
-
-  <!-- Twitter Card -->
+  <meta property="og:url" content="https://kapil-singha-ethun.vercel.app/">
+  <meta property="og:title" content="Kapil Singha Ethun | Materials Science &amp; Engineering">
+  <meta property="og:description" content="4th year B.Sc. student at the University of Rajshahi. Computational materials science, DFT, functional materials, photovoltaics and energy storage.">
+  <meta property="og:image" content="https://kapil-singha-ethun.vercel.app/resources/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kapil Singha Ethun | Materials Science & Engineering">
-  <meta name="twitter:description" content="Academic portfolio of Kapil Singha Ethun, Materials Science & Engineering student at the University of Rajshahi.">
-  <meta name="twitter:image" content="resources/profile.jpg">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="resources/favicon.svg">
   <link rel="icon" type="image/png" href="resources/favicon.png">
   <link rel="apple-touch-icon" href="resources/favicon.png">
 
-  <!-- Google Fonts Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Stylesheet -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="lattice.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Background Decorative Grid Lines -->
-  <div class="bg-grid-lines" aria-hidden="true">
-    <div class="grid-line"></div>
-    <div class="grid-line"></div>
-    <div class="grid-line"></div>
-    <div class="grid-line"></div>
-  </div>
-
-  <!-- Header & Pill Navigation -->
-  <header class="site-header" id="header">
-    <div class="header-container">
-      <a href="#hero" class="brand-logo" aria-label="Kapil Singha Ethun - Home">
-        <span class="brand-monogram">KE</span>
-        <span class="brand-name">KAPIL SINGHA ETHUN</span>
-      </a>
-
-      <!-- Desktop Navigation Pill -->
-      <nav class="nav-pill-wrapper" aria-label="Main Navigation">
-        <ul class="nav-links">
-          <li><a href="#hero" class="nav-link active" data-nav="hero">Home</a></li>
-          <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
-          <li><a href="#education" class="nav-link" data-nav="education">Education</a></li>
-          <li><a href="#research" class="nav-link" data-nav="research">Research</a></li>
-          <li><a href="#activities" class="nav-link" data-nav="activities">Activities</a></li>
-          <li><a href="#work" class="nav-link" data-nav="work">Work</a></li>
-          <li><a href="#contact" class="nav-link nav-cta-link" data-nav="contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <!-- Mobile Menu Toggle Button -->
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
-        <span class="menu-icon-box" aria-hidden="true">
-          <span class="line line-1"></span>
-          <span class="line line-2"></span>
-        </span>
-        <span class="menu-label">MENU</span>
-      </button>
-    </div>
+  <header class="top" id="header">
+    <a href="#hero" class="brand" aria-label="Kapil Singha Ethun, home"><span class="mono">KE</span><span class="brand-name">Kapil Singha Ethun</span></a>
+    <nav class="pill glass" aria-label="Main">
+      <span class="pill-dot" aria-hidden="true"></span>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#research">Research</a>
+      <a href="#activities">Activities</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="burger glass" id="menuToggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
   </header>
 
-  <!-- Mobile Drawer Navigation -->
-  <div class="mobile-nav-drawer" id="mobileNav" aria-hidden="true">
-    <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
-    <div class="mobile-nav-content">
-      <div class="mobile-nav-header">
-        <div class="mobile-brand">
-          <span class="brand-monogram">KE</span>
-          <span class="brand-text">KAPIL SINGHA ETHUN</span>
-        </div>
-        <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close navigation menu">
-          <span>&times;</span>
-        </button>
-      </div>
-      <nav class="mobile-menu-list">
-        <ul>
-          <li><a href="#hero" class="mobile-link active" data-nav="hero"><span class="link-idx">01</span> Home</a></li>
-          <li><a href="#about" class="mobile-link" data-nav="about"><span class="link-idx">02</span> About</a></li>
-          <li><a href="#education" class="mobile-link" data-nav="education"><span class="link-idx">03</span> Education</a></li>
-          <li><a href="#research" class="mobile-link" data-nav="research"><span class="link-idx">04</span> Research</a></li>
-          <li><a href="#activities" class="mobile-link" data-nav="activities"><span class="link-idx">05</span> Activities</a></li>
-          <li><a href="#work" class="mobile-link" data-nav="work"><span class="link-idx">06</span> Work</a></li>
-          <li><a href="#contact" class="mobile-link" data-nav="contact"><span class="link-idx">07</span> Contact</a></li>
-        </ul>
-      </nav>
-      <div class="mobile-nav-footer">
-        <p class="mobile-dept">Materials Science & Engineering</p>
-        <p class="mobile-uni">University of Rajshahi</p>
-        <div class="mobile-social-row">
-          <a href="mailto:kapilsingha556@gmail.com" class="mobile-social-pill" aria-label="Email">Email</a>
-          <a href="https://www.linkedin.com/in/kapil-singha-ethun-7a0a4527b" target="_blank" rel="noopener noreferrer" class="mobile-social-pill" aria-label="LinkedIn">LinkedIn</a>
-          <a href="https://www.facebook.com/share/1JkmqVMArX/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="mobile-social-pill" aria-label="Facebook">Facebook</a>
-        </div>
-      </div>
-    </div>
+  <div class="menu" id="menu" inert>
+    <nav aria-label="Mobile">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#research">Research</a>
+      <a href="#activities">Activities</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>Materials Science and Engineering<br>University of Rajshahi</p>
   </div>
 
-  <main id="mainContent">
+  <main id="main">
 
-    <!-- HERO SECTION -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-container">
-        
-        <!-- Left Hero Content -->
-        <div class="hero-content reveal-item">
-          
-          <div class="hero-pretitle">
-            <span class="eyebrow-line"></span>
-            <span class="serif-intro">HELLO, I'M</span>
-          </div>
-
-          <h1 class="hero-title">
-            <span class="title-line">KAPIL</span>
-            <span class="title-line">SINGHA</span>
-            <span class="title-line text-accent">ETHUN</span>
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hello">Hello, I'm</p>
+          <h1 aria-label="Kapil Singha Ethun">
+            <span class="ln"><span>Kapil</span></span>
+            <span class="ln"><span>Singha</span></span>
+            <span class="ln accent"><span>Ethun</span></span>
           </h1>
-
-          <div class="hero-subtitle-wrap">
-            <span class="hero-pill-badge">
-              <span class="status-pulse-dot" aria-hidden="true"></span>
-              Undergraduate Researcher
-            </span>
-            <h2 class="hero-subtitle">Materials Science & Engineering Student</h2>
-          </div>
-
-          <p class="hero-statement">
-            Exploring materials, polymers, and biosensors through curiosity-driven research and scientific discovery.
-          </p>
-
-          <div class="hero-cta-group">
-            <a href="#research" class="btn btn-primary">
-              <span>Explore My Research</span>
-              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href="#contact" class="btn btn-secondary">
-              <span>Get In Touch</span>
-              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-          </div>
-
-          <!-- Quick Context Meta Bar -->
-          <div class="hero-meta-grid">
-            <div class="meta-item">
-              <span class="meta-label">INSTITUTION</span>
-              <span class="meta-val">University of Rajshahi</span>
-            </div>
-            <div class="meta-divider" aria-hidden="true"></div>
-            <div class="meta-item">
-              <span class="meta-label">DEPARTMENT</span>
-              <span class="meta-val">MSE · Batch 19</span>
-            </div>
-            <div class="meta-divider" aria-hidden="true"></div>
-            <div class="meta-item">
-              <span class="meta-label">LOCATION</span>
-              <span class="meta-val">Rajshahi, Bangladesh</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right Hero Portrait -->
-        <div class="hero-portrait-wrapper reveal-item reveal-delay-1">
-          <div class="portrait-stage">
-            <div class="portrait-arch-frame">
-              <img 
-                src="resources/profile.jpg" 
-                alt="Portrait of Kapil Singha Ethun - Materials Science and Engineering Student" 
-                class="portrait-img"
-                loading="eager"
-                width="960"
-                height="1280"
-              >
-              <div class="portrait-overlay-glow" aria-hidden="true"></div>
-            </div>
-
-            <!-- Floating Architectural Badge -->
-            <div class="portrait-floating-badge" aria-label="Student Badge">
-              <div class="badge-icon-core" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                  <path d="M2 17l10 5 10-5"></path>
-                  <path d="M2 12l10 5 10-5"></path>
-                </svg>
-              </div>
-              <div class="badge-text-group">
-                <span class="badge-top">ACADEMIC PROFILE</span>
-                <span class="badge-bottom">MSE @ University of Rajshahi</span>
-              </div>
-            </div>
-
-            <!-- Micro Coordinates Marker -->
-            <div class="portrait-coord-tag" aria-hidden="true">
-              <span>LAT 24.3636° N · LON 88.6284° E</span>
-            </div>
+          <p class="role">4th year B.Sc. student, Materials Science and Engineering</p>
+          <p class="statement">I want to understand materials from the electron up, and use that to find better ones for solar cells and energy storage.</p>
+          <div class="cta">
+            <a class="btn solid" href="#research">Explore my research</a>
+            <a class="btn line" href="#contact">Get in touch</a>
           </div>
         </div>
 
+        <div class="cell" id="cell">
+          <canvas class="cell-back" aria-hidden="true"></canvas>
+          <div class="arch">
+            <img src="resources/profile-840.webp" srcset="resources/profile-480.webp 480w, resources/profile-840.webp 840w" sizes="(max-width: 860px) 62vw, 380px" width="840" height="1120" alt="Portrait of Kapil Singha Ethun" fetchpriority="high">
+          </div>
+          <canvas class="cell-front" aria-hidden="true"></canvas>
+          <p class="cell-note">Portrait at the centre of a perovskite unit cell</p>
+        </div>
       </div>
-
-      <!-- Hero Scroll Indicator -->
-      <a href="#about" class="hero-scroll-indicator" aria-label="Scroll to About section">
-        <span class="scroll-mouse" aria-hidden="true">
-          <span class="scroll-wheel"></span>
-        </span>
-        <span class="scroll-text">SCROLL DOWN</span>
-      </a>
+      <p class="where wrap"><span>University of Rajshahi</span><span>MSE, Batch 19</span><span>Rajshahi, Bangladesh</span></p>
     </section>
 
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- SECTION 01: ABOUT ME -->
-    <section class="editorial-section about-section" id="about">
-      <div class="container">
-        
-        <div class="section-meta-header reveal-item">
-          <div class="meta-number-tag">
-            <span class="num">01</span>
-            <span class="slash">/</span>
-            <span class="tag">PROFILE</span>
+    <section class="about" id="about">
+      <div class="wrap">
+        <h2 class="mask"><span>A little about me</span></h2>
+        <p class="lead" id="lead">I am Kapil Singha Ethun, a fourth year Bachelor student of Materials Science and Engineering at the University of Rajshahi. I am interested in how the arrangement of atoms and electrons decides what a material can do, and in the materials that capture and store energy.</p>
+        <div class="about-grid">
+          <div class="about-body rise">
+            <p>My approach is curiosity with method: looking at how structure and composition turn into properties, and how those properties turn into something useful.</p>
+            <p>Beyond academics, I enjoy engaging with research communities, learning new ideas, and developing my scientific and professional skills.</p>
           </div>
-          <h2 class="section-headline">A LITTLE ABOUT ME</h2>
+          <dl class="facts rise">
+            <div><dt>Studying</dt><dd>B.Sc. in Materials Science and Engineering</dd></div>
+            <div><dt>Year</dt><dd>4th year, Batch 19</dd></div>
+            <div><dt>University</dt><dd>University of Rajshahi</dd></div>
+            <div><dt>Member of</dt><dd>IEEE RU Student Branch, RURS</dd></div>
+          </dl>
         </div>
-
-        <div class="about-editorial-grid">
-          
-          <!-- Primary Editorial Content -->
-          <div class="about-primary-text reveal-item">
-            <p class="about-lead-statement">
-              "I am Kapil Singha Ethun, currently pursuing my studies in Materials Science and Engineering at the University of Rajshahi. I am interested in understanding materials at a deeper level and exploring their potential applications in polymeric materials and biosensor research."
-            </p>
-
-            <div class="about-body-block">
-              <p>
-                Beyond academics, I enjoy engaging with research communities, learning new ideas, and developing my scientific and professional skills.
-              </p>
-              <p class="about-body-sub">
-                My academic philosophy is rooted in curiosity and methodical investigation—examining how chemical structures, synthesis parameters, and surface interactions translate into engineered materials with real-world functional impact.
-              </p>
-            </div>
-
-            <!-- Key Scientific Focus Tags -->
-            <div class="about-focus-tags">
-              <span class="focus-pill">Polymeric Materials</span>
-              <span class="focus-pill">Biosensor Technologies</span>
-              <span class="focus-pill">Material Characterization</span>
-              <span class="focus-pill">Scientific Community Engagement</span>
-            </div>
-          </div>
-
-          <!-- Editorial Sidebar / Academic Specs -->
-          <div class="about-specs-col reveal-item reveal-delay-1">
-            <div class="specs-card">
-              <div class="specs-card-header">
-                <span class="specs-card-title">ACADEMIC DOSSIER</span>
-                <span class="specs-card-badge">ACTIVE</span>
-              </div>
-              
-              <ul class="specs-list">
-                <li class="specs-list-item">
-                  <span class="spec-label">FULL NAME</span>
-                  <span class="spec-value">Kapil Singha Ethun</span>
-                </li>
-                <li class="specs-list-item">
-                  <span class="spec-label">FIELD OF STUDY</span>
-                  <span class="spec-value">Materials Science & Engineering</span>
-                </li>
-                <li class="specs-list-item">
-                  <span class="spec-label">INSTITUTION</span>
-                  <span class="spec-value">University of Rajshahi</span>
-                </li>
-                <li class="specs-list-item">
-                  <span class="spec-label">BATCH</span>
-                  <span class="spec-value">MSE 19 Batch</span>
-                </li>
-                <li class="specs-list-item">
-                  <span class="spec-label">AFFILIATIONS</span>
-                  <span class="spec-value">IEEE RU SB · RURS</span>
-                </li>
-                <li class="specs-list-item">
-                  <span class="spec-label">RESEARCH INTERESTS</span>
-                  <span class="spec-value">Polymers & Biosensors</span>
-                </li>
-              </ul>
-
-              <div class="specs-quote-box">
-                <span class="quote-symbol" aria-hidden="true">&ldquo;</span>
-                <p class="quote-text">Dedicated to learning fundamental materials mechanisms to build tomorrow's responsive technologies.</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
       </div>
     </section>
 
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- SECTION 02: EDUCATION -->
-    <section class="editorial-section education-section" id="education">
-      <div class="container">
-        
-        <div class="section-meta-header reveal-item">
-          <div class="meta-number-tag">
-            <span class="num">02</span>
-            <span class="slash">/</span>
-            <span class="tag">ACADEMIC BACKGROUND</span>
-          </div>
-          <h2 class="section-headline">EDUCATION</h2>
-          <p class="section-subtext">Structured foundation in engineering principles, physical sciences, and materials design.</p>
-        </div>
-
-        <div class="education-timeline reveal-item">
-          
-          <!-- Item 1: University of Rajshahi -->
-          <article class="timeline-card current-education">
-            <div class="timeline-marker" aria-hidden="true">
-              <span class="marker-dot current-pulse"></span>
-              <span class="marker-stem"></span>
-            </div>
-            
-            <div class="timeline-body">
-              <div class="timeline-meta-row">
-                <span class="status-badge active-study">
-                  <span class="badge-dot" aria-hidden="true"></span>
-                  Currently Studying
-                </span>
-                <span class="timeline-badge-sub">MSE 19 BATCH</span>
-              </div>
-
-              <div class="timeline-heading-block">
-                <h3 class="timeline-institution">University of Rajshahi</h3>
-                <h4 class="timeline-degree">Department of Materials Science and Engineering (MSE)</h4>
-              </div>
-
-              <p class="timeline-desc">
-                Currently pursuing undergraduate degree focusing on solid-state physics, polymer materials, characterization methodologies, nanomaterials, and sensor interfaces.
-              </p>
-
-              <div class="timeline-details-grid">
-                <div class="detail-cell">
-                  <span class="cell-label">PROGRAM</span>
-                  <span class="cell-val">B.Sc. in Materials Science & Engineering</span>
-                </div>
-                <div class="detail-cell">
-                  <span class="cell-label">DEPARTMENT</span>
-                  <span class="cell-val">MSE (Faculty of Engineering)</span>
-                </div>
-                <div class="detail-cell">
-                  <span class="cell-label">BATCH</span>
-                  <span class="cell-val">MSE 19 Batch</span>
-                </div>
-                <div class="detail-cell">
-                  <span class="cell-label">STATUS</span>
-                  <span class="cell-val">Undergraduate Scholar</span>
-                </div>
-              </div>
+    <section class="edu" id="education">
+      <div class="wrap">
+        <h2 class="mask"><span>Education</span></h2>
+        <div class="track" id="track">
+          <div class="rail" aria-hidden="true"><i></i><b></b></div>
+          <article class="stop rise">
+            <p class="when">Now, 4th year</p>
+            <div>
+              <h3>University of Rajshahi</h3>
+              <p class="deg">B.Sc. in Materials Science and Engineering, Batch 19</p>
+              <p>Fourth year undergraduate in the Faculty of Engineering, with a foundation in solid-state physics, nanomaterials and materials characterization.</p>
             </div>
           </article>
-
-          <!-- Item 2: Major Mahmudul Hasan Adarsha College -->
-          <article class="timeline-card">
-            <div class="timeline-marker" aria-hidden="true">
-              <span class="marker-dot"></span>
-            </div>
-            
-            <div class="timeline-body">
-              <div class="timeline-meta-row">
-                <span class="status-badge completed">
-                  <span class="badge-dot" aria-hidden="true"></span>
-                  Completed
-                </span>
-                <span class="timeline-badge-sub">SCIENCE DISCIPLINE</span>
-              </div>
-
-              <div class="timeline-heading-block">
-                <h3 class="timeline-institution">Major Mahmudul Hasan Adarsha College</h3>
-                <h4 class="timeline-degree">Higher Secondary Certificate (HSC) · Science</h4>
-              </div>
-
-              <p class="timeline-desc">
-                Completed higher secondary curriculum with a dedicated emphasis on Physics, Chemistry, and Advanced Mathematics, creating a rigorous quantitative platform for university engineering coursework.
-              </p>
-
-              <div class="timeline-details-grid">
-                <div class="detail-cell">
-                  <span class="cell-label">LOCATION</span>
-                  <span class="cell-val">Tangail, Bangladesh</span>
-                </div>
-                <div class="detail-cell">
-                  <span class="cell-label">DISCIPLINE</span>
-                  <span class="cell-val">Science & Mathematics</span>
-                </div>
-                <div class="detail-cell">
-                  <span class="cell-label">INSTITUTION TYPE</span>
-                  <span class="cell-val">Higher Secondary College</span>
-                </div>
-                <div class="detail-cell">
-                  <span class="cell-label">OUTCOME</span>
-                  <span class="cell-val">Successfully Graduated</span>
-                </div>
-              </div>
+          <article class="stop rise">
+            <p class="when">Completed</p>
+            <div>
+              <h3>Major Mahmudul Hasan Adarsha College</h3>
+              <p class="deg">Higher Secondary Certificate, Science. Tangail, Bangladesh</p>
+              <p>Physics, chemistry and advanced mathematics: the quantitative base for engineering study.</p>
             </div>
           </article>
-
         </div>
-
       </div>
     </section>
 
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- SECTION 03: RESEARCH INTERESTS -->
-    <section class="editorial-section research-section" id="research">
-      <div class="container">
-        
-        <div class="section-meta-header reveal-item">
-          <div class="meta-number-tag">
-            <span class="num">03</span>
-            <span class="slash">/</span>
-            <span class="tag">RESEARCH INTERESTS</span>
-          </div>
-          <h2 class="section-headline">CURIOUS ABOUT WHAT'S NEXT</h2>
-          <p class="section-subtext">Core exploratory frontiers in modern materials science, bridging molecular chemistry and functional device physics.</p>
+    <section class="research" id="research">
+      <div class="stage" aria-hidden="true"><canvas id="stage"></canvas><div class="scrim"></div></div>
+      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="panels wrap">
+        <div class="intro">
+          <h2 class="mask"><span>Research</span><span>interests</span></h2>
+          <p class="rise">Four connected questions, from the electrons in a crystal to the devices built out of it. Keep scrolling and the same 216 atoms will rearrange themselves for each one.</p>
         </div>
 
-        <div class="research-cards-grid">
-          
-          <!-- Research Area 01: Polymeric Materials -->
-          <article class="research-card reveal-item">
-            <div class="card-glass-top">
-              <span class="card-serial-num">01</span>
-              <span class="card-domain-badge">POLYMER SCIENCE</span>
-            </div>
+        <article class="panel"><div class="card">
+          <h3>Computational Materials Science</h3>
+          <p>Building a material inside a computer before anyone makes it in a lab. Atoms are placed in a repeating cell, and their structure, stability and properties are calculated from there.</p>
+          <ul><li>Crystal structure modelling</li><li>Structure and property relationships</li><li>Materials screening</li></ul>
+          <p class="cap">Shown: loose atoms settling into a periodic supercell</p>
+        </div></article>
 
-            <div class="card-visual-motif" aria-hidden="true">
-              <!-- Stylized Macromolecular Chain SVG -->
-              <svg viewBox="0 0 200 80" class="motif-svg" preserveAspectRatio="none">
-                <path d="M 10,40 Q 40,10 70,40 T 130,40 T 190,40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3,3" class="motif-wave"></path>
-                <circle cx="10" cy="40" r="4" fill="currentColor"></circle>
-                <circle cx="70" cy="40" r="4" fill="currentColor"></circle>
-                <circle cx="130" cy="40" r="4" fill="currentColor"></circle>
-                <circle cx="190" cy="40" r="4" fill="currentColor"></circle>
-                <line x1="70" y1="40" x2="70" y2="70" stroke="currentColor" stroke-width="1.2"></line>
-                <circle cx="70" cy="70" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-                <line x1="130" y1="40" x2="130" y2="10" stroke="currentColor" stroke-width="1.2"></line>
-                <circle cx="130" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-              </svg>
-            </div>
+        <article class="panel"><div class="card">
+          <h3>Density Functional Theory <abbr title="Density Functional Theory">(DFT)</abbr></h3>
+          <p>Solving for every electron separately is out of reach. DFT works with their total density instead, which is enough to predict energies, band gaps and bonding from first principles.</p>
+          <ul><li>Electron density</li><li>Band structure and density of states</li><li>Formation energy</li></ul>
+          <p class="cap">Shown: electron density as a surface, peaking at the atoms</p>
+        </div></article>
 
-            <div class="card-body">
-              <h3 class="card-title">Polymeric Materials</h3>
-              <p class="card-core-desc">
-                Interested in polymeric materials, their properties, characterization, and potential applications.
-              </p>
+        <article class="panel"><div class="card">
+          <h3>Functional Materials</h3>
+          <p>Materials that respond: to light, heat, strain or an electric field. Often a small shift inside the crystal is what switches the behaviour on.</p>
+          <ul><li>Perovskites and oxides</li><li>Electronic and optical response</li><li>Tuning by composition</li></ul>
+          <p class="cap">Shown: perovskite octahedra tilting around their centres</p>
+        </div></article>
 
-              <div class="card-breakdown">
-                <span class="breakdown-title">EXPLORATORY FACETS</span>
-                <ul class="breakdown-pills">
-                  <li>Structure-Property Relationships</li>
-                  <li>Thermal & Mechanical Characterization</li>
-                  <li>Polymer Blends & Composites</li>
-                  <li>Functional Macromolecules</li>
-                </ul>
-              </div>
-
-              <div class="card-footer-meta">
-                <span class="meta-tag">Scientific Curiosity</span>
-                <span class="meta-indicator">Foundational Focus</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Research Area 02: Biosensor Research -->
-          <article class="research-card reveal-item reveal-delay-1">
-            <div class="card-glass-top">
-              <span class="card-serial-num">02</span>
-              <span class="card-domain-badge">SENSING SYSTEMS</span>
-            </div>
-
-            <div class="card-visual-motif" aria-hidden="true">
-              <!-- Stylized Biosensor Transduction SVG -->
-              <svg viewBox="0 0 200 80" class="motif-svg" preserveAspectRatio="none">
-                <rect x="20" y="55" width="160" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
-                <line x1="50" y1="55" x2="50" y2="35" stroke="currentColor" stroke-width="1.5"></line>
-                <polygon points="46,35 54,35 50,25" fill="currentColor"></polygon>
-                <line x1="100" y1="55" x2="100" y2="35" stroke="currentColor" stroke-width="1.5"></line>
-                <polygon points="96,35 104,35 100,25" fill="currentColor"></polygon>
-                <line x1="150" y1="55" x2="150" y2="35" stroke="currentColor" stroke-width="1.5"></line>
-                <polygon points="146,35 154,35 150,25" fill="currentColor"></polygon>
-                <circle cx="50" cy="18" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2,2"></circle>
-                <circle cx="100" cy="18" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2,2"></circle>
-                <circle cx="150" cy="18" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2,2"></circle>
-              </svg>
-            </div>
-
-            <div class="card-body">
-              <h3 class="card-title">Biosensor Research</h3>
-              <p class="card-core-desc">
-                Interested in biosensor technologies, sensing materials, and their potential applications in scientific and real-world challenges.
-              </p>
-
-              <div class="card-breakdown">
-                <span class="breakdown-title">EXPLORATORY FACETS</span>
-                <ul class="breakdown-pills">
-                  <li>Transducer Materials</li>
-                  <li>Surface Functionalization</li>
-                  <li>Electrochemical & Optical Sensing</li>
-                  <li>Biomedical Diagnostic Concepts</li>
-                </ul>
-              </div>
-
-              <div class="card-footer-meta">
-                <span class="meta-tag">Scientific Curiosity</span>
-                <span class="meta-indicator">Foundational Focus</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- Research Context Notice (Faithful to Student Status) -->
-        <div class="research-note-banner reveal-item">
-          <div class="note-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-          </div>
-          <p class="note-text">
-            <strong>Academic Clarity Note:</strong> These themes reflect active areas of scientific curiosity, literature study, and academic learning as an undergraduate student, establishing foundational knowledge for future laboratory investigations.
-          </p>
-        </div>
-
+        <article class="panel"><div class="card">
+          <h3>Photovoltaic Materials and Energy Storage</h3>
+          <p>Turning sunlight into charge, then keeping that charge until it is needed. Both come down to how easily electrons and ions move through layers of a material.</p>
+          <ul><li>Solar absorbers</li><li>Charge separation and transport</li><li>Battery electrode materials</li></ul>
+          <p class="cap">Shown: light arriving and charge moving between layers</p>
+        </div></article>
       </div>
     </section>
 
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- SECTION 04: ACADEMIC & EXTRACURRICULAR ACTIVITIES -->
-    <section class="editorial-section activities-section" id="activities">
-      <div class="container">
-        
-        <div class="section-meta-header reveal-item">
-          <div class="meta-number-tag">
-            <span class="num">04</span>
-            <span class="slash">/</span>
-            <span class="tag">CAMPUS INVOLVEMENT</span>
-          </div>
-          <h2 class="section-headline">BEYOND THE CLASSROOM</h2>
-          <p class="section-subtext">Active participation in university scientific organizations, technical communities, and peer research networks.</p>
-        </div>
-
-        <div class="activities-grid">
-          
-          <!-- Organization 1: IEEE RU Student Branch -->
-          <article class="activity-card reveal-item">
-            <div class="activity-card-top">
-              <div class="org-icon-badge" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                  <polyline points="2 17 12 22 22 17"></polyline>
-                  <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
-              </div>
-              <div class="role-pill">General Member</div>
-            </div>
-
-            <div class="activity-card-body">
-              <span class="org-category">PROFESSIONAL TECHNICAL COMMUNITY</span>
-              <h3 class="org-name">IEEE University of Rajshahi Student Branch</h3>
-              <p class="activity-desc">
-                Engaging as a General Member with IEEE's university student community to stay connected with engineering developments, technical seminars, peer discussions, and technological initiatives.
-              </p>
-              
-              <div class="activity-attributes">
-                <div class="attr-pill">
-                  <span class="attr-key">Branch:</span> University of Rajshahi
-                </div>
-                <div class="attr-pill">
-                  <span class="attr-key">Involvement:</span> Active Member
-                </div>
-              </div>
-            </div>
-
-            <div class="activity-card-footer">
-              <span class="footer-badge">Student Branch Member</span>
-              <span class="footer-link-text">Engineering Community &rarr;</span>
-            </div>
+    <section class="act" id="activities">
+      <div class="wrap">
+        <h2 class="mask"><span>Beyond the classroom</span></h2>
+        <div class="orgs">
+          <article class="org rise">
+            <p class="when">General Member</p>
+            <h3>IEEE University of Rajshahi Student Branch</h3>
+            <p>Staying close to engineering developments through technical seminars, peer discussions and student initiatives.</p>
           </article>
-
-          <!-- Organization 2: Rajshahi University Research Society (RURS) -->
-          <article class="activity-card reveal-item reveal-delay-1">
-            <div class="activity-card-top">
-              <div class="org-icon-badge" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <circle cx="12" cy="12" r="6"></circle>
-                  <circle cx="12" cy="12" r="2"></circle>
-                </svg>
-              </div>
-              <div class="role-pill">Apprenticeship Member</div>
-            </div>
-
-            <div class="activity-card-body">
-              <span class="org-category">ACADEMIC RESEARCH SOCIETY</span>
-              <h3 class="org-name">Rajshahi University Research Society (RURS)</h3>
-              <p class="activity-desc">
-                Participating as an Apprenticeship Member in university research society environments, cultivating understanding of academic methodologies, scholarly literature, and scientific inquiry culture.
-              </p>
-
-              <div class="activity-attributes">
-                <div class="attr-pill">
-                  <span class="attr-key">Society:</span> RURS
-                </div>
-                <div class="attr-pill">
-                  <span class="attr-key">Track:</span> Research Apprenticeship
-                </div>
-              </div>
-            </div>
-
-            <div class="activity-card-footer">
-              <span class="footer-badge">University Research Network</span>
-              <span class="footer-link-text">Scientific Literacy &rarr;</span>
-            </div>
+          <article class="org rise">
+            <p class="when">Apprenticeship Member</p>
+            <h3>Rajshahi University Research Society (RURS)</h3>
+            <p>Learning how research is done: academic methods, scholarly literature and the habits of scientific inquiry.</p>
           </article>
-
         </div>
-
       </div>
     </section>
 
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- SECTION 05: SELECTED WORK / RESEARCH -->
-    <section class="editorial-section work-section" id="work">
-      <div class="container">
-        
-        <div class="section-meta-header reveal-item">
-          <div class="meta-number-tag">
-            <span class="num">05</span>
-            <span class="slash">/</span>
-            <span class="tag">FUTURE SHOWCASE</span>
-          </div>
-          <h2 class="section-headline">RESEARCH & EXPLORATION</h2>
-          <p class="section-subtext">A dedicated showcase framework designed for future laboratory projects, scientific posters, and publications.</p>
+    <section class="work" id="work">
+      <div class="wrap work-grid">
+        <div>
+          <h2 class="mask"><span>Work in</span><span>progress</span></h2>
+          <p class="rise">Research projects and academic work will be featured here as my journey progresses.</p>
         </div>
-
-        <!-- Refined Showcase Container Ready for Future Projects -->
-        <div class="work-showcase-container reveal-item">
-          
-          <div class="showcase-empty-state">
-            <div class="empty-state-visual" aria-hidden="true">
-              <div class="architectural-bracket left-bracket">[</div>
-              <div class="pulse-radar">
-                <span class="radar-circle circle-1"></span>
-                <span class="radar-circle circle-2"></span>
-                <span class="radar-crosshair"></span>
-              </div>
-              <div class="architectural-bracket right-bracket">]</div>
-            </div>
-
-            <span class="empty-badge">JOURNEY IN PROGRESS</span>
-            
-            <h3 class="empty-title">
-              "Research projects and academic work will be featured here as my journey progresses."
-            </h3>
-
-            <p class="empty-subtitle">
-              This repository is architected to host upcoming experimental laboratory data, academic manuscripts, conference presentations, and materials characterization findings as my university studies advance.
-            </p>
-
-            <!-- Future Roadmap Pillars -->
-            <div class="future-pillars-grid">
-              <div class="pillar-card">
-                <span class="pillar-num">A.</span>
-                <h4 class="pillar-title">Laboratory Investigations</h4>
-                <p class="pillar-desc">Syntheses, testing, and spectroscopic measurements of novel polymer compositions.</p>
-              </div>
-
-              <div class="pillar-card">
-                <span class="pillar-num">B.</span>
-                <h4 class="pillar-title">Biosensing Architectures</h4>
-                <p class="pillar-desc">Exploration of responsive interfaces for analyte detection and measurement.</p>
-              </div>
-
-              <div class="pillar-card">
-                <span class="pillar-num">C.</span>
-                <h4 class="pillar-title">Publications & Posters</h4>
-                <p class="pillar-desc">Peer-reviewed findings, scientific abstracts, and student symposium posters.</p>
-              </div>
-            </div>
-
-            <!-- Future Project Slot Anchor Notice -->
-            <div class="developer-note" aria-hidden="true">
-              <span>&lt;!-- FUTURE PROJECT MODULES WILL BE INSERTED HERE DIRECTLY --&gt;</span>
-            </div>
-          </div>
-
-        </div>
-
+        <ul class="plans">
+          <li class="rise"><h3>Simulation studies</h3><p>Structure and property calculations on crystalline materials.</p></li>
+          <li class="rise"><h3>Energy materials</h3><p>Explorations of solar absorbers and storage electrodes.</p></li>
+          <li class="rise"><h3>Publications and posters</h3><p>Papers, abstracts and symposium posters.</p></li>
+        </ul>
       </div>
     </section>
-
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- SECTION 06: CONTACT SECTION -->
-    <section class="editorial-section contact-section" id="contact">
-      <div class="container">
-        
-        <div class="section-meta-header reveal-item">
-          <div class="meta-number-tag">
-            <span class="num">06</span>
-            <span class="slash">/</span>
-            <span class="tag">GET IN TOUCH</span>
-          </div>
-          <h2 class="section-headline">LET'S CONNECT</h2>
-          <p class="section-subtext">Open to meaningful academic connections, research discussions, and opportunities to learn and collaborate.</p>
-        </div>
-
-        <div class="contact-hub-grid">
-          
-          <!-- Primary Contact Card: Direct Channels -->
-          <div class="contact-card-primary reveal-item">
-            
-            <div class="contact-header-info">
-              <span class="contact-subhead">COMMUNICATION DIRECTORY</span>
-              <h3 class="contact-lead">Have a scientific idea or academic inquiry?</h3>
-              <p class="contact-desc">
-                Feel free to reach out via email, phone, or professional networks. Whether discussing materials concepts, university projects, or academic collaboration, I look forward to connecting.
-              </p>
-            </div>
-
-            <!-- Contact Methods List -->
-            <div class="contact-methods-list">
-              
-              <!-- Email Item with Copy Interaction -->
-              <div class="contact-method-row">
-                <div class="method-icon-box" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                  </svg>
-                </div>
-                <div class="method-content">
-                  <span class="method-label">PRIMARY EMAIL</span>
-                  <a href="mailto:kapilsingha556@gmail.com" class="method-value email-link" aria-label="Send email to kapilsingha556@gmail.com">
-                    kapilsingha556@gmail.com
-                  </a>
-                </div>
-                <div class="method-actions">
-                  <button type="button" class="action-btn copy-btn" id="copyEmailBtn" data-email="kapilsingha556@gmail.com" aria-label="Copy email address to clipboard">
-                    <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span class="btn-text">Copy</span>
-                  </button>
-                  <a href="mailto:kapilsingha556@gmail.com" class="action-btn write-btn" aria-label="Write email to kapilsingha556@gmail.com">
-                    <span>Mail</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Phone Item -->
-              <div class="contact-method-row">
-                <div class="method-icon-box" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                  </svg>
-                </div>
-                <div class="method-content">
-                  <span class="method-label">TELEPHONE</span>
-                  <a href="tel:+8801308939991" class="method-value" aria-label="Call +8801308939991">
-                    +880 1308-939991
-                  </a>
-                </div>
-                <div class="method-actions">
-                  <a href="tel:+8801308939991" class="action-btn call-btn" aria-label="Make a phone call to +8801308939991">
-                    <span>Call</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Copy Confirmation Feedback Tooltip / Message -->
-            <div class="copy-toast" id="copyToast" role="status" aria-live="polite">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span>Email address copied to clipboard!</span>
-            </div>
-
-          </div>
-
-          <!-- Secondary Contact Card: Social & Networks -->
-          <div class="contact-card-secondary reveal-item reveal-delay-1">
-            <span class="contact-subhead">PROFESSIONAL NETWORKS</span>
-            
-            <div class="social-links-deck">
-              
-              <!-- LinkedIn Link -->
-              <a href="https://www.linkedin.com/in/kapil-singha-ethun-7a0a4527b" target="_blank" rel="noopener noreferrer" class="social-deck-item" aria-label="Visit Kapil Singha Ethun's LinkedIn profile (opens in a new tab)">
-                <div class="deck-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c-.97 0-1.75-.79-1.75-1.76s.78-1.75 1.75-1.75a1.75 1.75 0 0 1 1.75 1.75c0 .97-.78 1.76-1.75 1.76m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
-                  </svg>
-                </div>
-                <div class="deck-info">
-                  <span class="deck-title">LinkedIn</span>
-                  <span class="deck-handle">kapil-singha-ethun-7a0a4527b</span>
-                </div>
-                <svg class="deck-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </a>
-
-              <!-- Facebook Link -->
-              <a href="https://www.facebook.com/share/1JkmqVMArX/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-deck-item" aria-label="Visit Kapil Singha Ethun's Facebook profile (opens in a new tab)">
-                <div class="deck-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                  </svg>
-                </div>
-                <div class="deck-info">
-                  <span class="deck-title">Facebook</span>
-                  <span class="deck-handle">Connect on Facebook</span>
-                </div>
-                <svg class="deck-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </a>
-
-            </div>
-
-            <!-- University Affiliation Badge -->
-            <div class="contact-affiliation-box">
-              <span class="affil-label">ACADEMIC LOCATION</span>
-              <p class="affil-text">Department of Materials Science and Engineering, University of Rajshahi, Rajshahi-6205, Bangladesh.</p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
   </main>
 
-  <!-- SITE FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-container">
-      
-      <div class="footer-top-row">
-        
-        <div class="footer-branding">
-          <span class="footer-name">KAPIL SINGHA ETHUN</span>
-          <p class="footer-affiliation">Materials Science & Engineering | University of Rajshahi</p>
+  <div class="lower">
+    <canvas id="sea" aria-hidden="true"></canvas>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2 class="mask"><span>Let's connect</span></h2>
+        <div class="contact-grid">
+          <div class="glass slab rise">
+            <p class="contact-lead">Have a scientific idea or an academic question? I would be glad to hear it.</p>
+            <div class="row">
+              <a href="mailto:kapilsingha556@gmail.com">kapilsingha556@gmail.com</a>
+              <button type="button" id="copyEmail" data-email="kapilsingha556@gmail.com">Copy</button>
+            </div>
+            <div class="row">
+              <a href="tel:+8801308939991">+880 1308-939991</a>
+            </div>
+          </div>
+          <div class="glass slab links rise">
+            <a href="https://www.linkedin.com/in/kapil-singha-ethun-7a0a4527b" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://www.facebook.com/share/1JkmqVMArX/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+            <address>Department of Materials Science and Engineering, University of Rajshahi, Rajshahi-6205, Bangladesh</address>
+          </div>
         </div>
-
-        <div class="footer-nav-links">
-          <a href="#hero">Home</a>
-          <a href="#about">About</a>
-          <a href="#education">Education</a>
-          <a href="#research">Research</a>
-          <a href="#activities">Activities</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <div class="footer-back-to-top">
-          <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="Back to top of page">
-            <span>BACK TO TOP</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="19" x2="12" y2="5"></line>
-              <polyline points="5 12 12 5 19 12"></polyline>
-            </svg>
-          </button>
-        </div>
-
       </div>
+    </section>
 
-      <div class="footer-divider" aria-hidden="true"></div>
-
-      <div class="footer-bottom-row">
-        <p class="footer-motto">Designed with curiosity.</p>
-        <p class="footer-credit">
-          Developed by
-          <a
-            href="https://www.linkedin.com/in/binoysarker2003/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="developer-link"
-            aria-label="Binoy's LinkedIn profile"
-          >Binoy</a>
-        </p>
-        <p class="footer-copy">&copy; <span id="currentYear">2026</span> Kapil Singha Ethun. All rights reserved.</p>
+    <footer class="wrap">
+      <div class="glass foot">
+        <p class="foot-name">Kapil Singha Ethun</p>
+        <nav aria-label="Footer">
+          <a href="#about">About</a><a href="#education">Education</a><a href="#research">Research</a><a href="#activities">Activities</a><a href="#work">Work</a>
+        </nav>
+        <a class="btn line" href="#hero">Back to top</a>
+        <p class="fine"><span>&copy; <span id="year">2026</span> Kapil Singha Ethun. All rights reserved.</span><span>Developed by <a href="https://www.linkedin.com/in/binoysarker2003/" target="_blank" rel="noopener noreferrer">Binoy</a></span></p>
       </div>
-
-    </div>
-  </footer>
-
-  <!-- Floating Sticky Back to Top Button -->
-  <button type="button" id="floatingTopBtn" class="floating-top-btn" aria-label="Scroll back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <line x1="12" y1="19" x2="12" y2="5"></line>
-      <polyline points="5 12 12 5 19 12"></polyline>
-    </svg>
-  </button>
-
-  <!-- JavaScript -->
-  <script src="script.js"></script>
+    </footer>
+  </div>
+  <p class="sr" id="live" role="status"></p>
 </body>
 </html>
