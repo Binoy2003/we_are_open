@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const { Cell, Stage, Sea, clamp } = window.Lattice;
+  const { Stage, Sea, clamp } = window.Lattice;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +50,7 @@
   }
 
   /* Page measurements: read once per layout change, never while scrolling */
-  const el = { header: $('#header'), cell: $('#cell'), arch: $('.arch'), track: $('#track'), research: $('#research'), lower: $('.lower') };
+  const el = { header: $('#header'), cell: $('#cell'), track: $('#track'), research: $('#research'), lower: $('.lower') };
   const panels = $$('.panel'), ticks = $$('.ticks i'), links = $$('.pill a'), dot = $('.pill-dot');
   const sections = $$('section[id]');
   let M = {}, vh = innerHeight, y = scrollY;
@@ -78,8 +78,9 @@
   }
 
   /* Scenes */
-  const cell = new Cell($('.cell-back'), $('.cell-front'), $('.arch')), stage = new Stage($('#stage')), sea = new Sea($('#sea'));
+  const stage = new Stage($('#stage')), sea = new Sea($('#sea'));
   const v = { t: 0, set: 0, out: 0, rail: 0, mx: 0, my: 0 };
+  const set = {};
   let mx = 0, my = 0, lit = -1;
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
@@ -96,10 +97,14 @@
     nav();
     to('mx', mx); to('my', my);
 
-    if (near({ top: M.cell.top - 80, h: M.cell.h + 160 })) {
-      const out = to('out', clamp((y - Math.max(0, M.cell.top - vh * .08)) / (vh * .8)));
-      cell.draw(still ? 0 : time, still ? 9 : time, out, v.mx, v.my);
-      if (!still) { el.arch.style.transform = `translate3d(0,${(out * 40).toFixed(1)}px,0)`; el.arch.style.setProperty('--py', `${(-out * 10).toFixed(2)}%`); }
+    const heroOn = y < vh * 1.3;
+    el.cell.classList.toggle('away', !heroOn);
+    if (heroOn && !still) {
+      const out = to('out', clamp((y - Math.max(0, M.cell.top - vh * .15)) / (vh * .8)));
+      for (const [k, n] of [['--out', out], ['--mx', v.mx], ['--my', v.my]]) {
+        const t = n.toFixed(3);
+        if (set[k] !== t) el.cell.style.setProperty(k, set[k] = t);
+      }
     }
     if (words.length && near(M.lead)) {
       const n = Math.round(clamp((y + vh * .84 - M.lead.top) / (M.lead.h + vh * .3)) * words.length);
@@ -118,7 +123,7 @@
   }
 
   let rz;
-  function relayout() { cell.resize(); stage.resize(); sea.resize(); measure(); if (still) frame(performance.now()); }
+  function relayout() { stage.resize(); sea.resize(); measure(); if (still) frame(performance.now()); }
   new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(relayout, 80); }).observe(document.body);
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(relayout, 80); });
   measure();

@@ -1,5 +1,4 @@
-/* Three small canvas scenes, no libraries:
-   Cell  - the perovskite unit cell around the portrait
+/* Two small canvas scenes, no libraries:
    Stage - 216 atoms that rearrange for each research interest
    Sea   - the density surface behind the glass at the bottom of the page */
 (function () {
@@ -30,52 +29,6 @@
     const g = cv.getContext('2d');
     g.setTransform(d, 0, 0, d, 0, 0);
     return { g, w, h };
-  }
-
-  /* ---------- Portrait unit cell ---------- */
-  function Cell(back, front, arch) {
-    const inks = [ball('#8b9180', '#3a3d35', '#171815'), ball('#d5dac9', '#929b82', '#59614B')];
-    const atoms = [], edges = [], octa = [];
-    for (let i = 0; i < 8; i++) atoms.push({ p: [i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1], r: .135, k: 0 });
-    for (let i = 0; i < 8; i++) for (const b of [1, 2, 4]) if (!(i & b)) edges.push([i, i | b]);
-    [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(p => atoms.push({ p, r: .085, k: 1 }));
-    for (let a = 8; a < 14; a++) for (let b = a + 1; b < 14; b++) if ((a - 8 >> 1) !== (b - 8 >> 1)) octa.push([a, b]);
-    atoms.forEach((a, i) => a.from = [(rnd(i) - .5) * 7, (rnd(i + 40) - .5) * 6, (rnd(i + 80) - .5) * 4]);
-    let B, F, mid;
-    this.resize = () => { B = fit(back, 2); F = fit(front, 2); mid = arch.offsetTop + arch.offsetHeight / 2 - front.offsetTop; };
-    this.resize();
-    this.draw = (time, born, out, mx, my) => {
-      const { w, h } = B, s = Math.min(w * (w < 860 ? .25 : .27), h * .245), cx = w / 2, cy = mid;
-      B.g.clearRect(0, 0, w, h); F.g.clearRect(0, 0, w, h);
-      const ry = .33 + Math.sin(time * .28) * .1 + mx * .1 + out * .9, rx = .2 + Math.sin(time * .21) * .05 + my * .08;
-      const c1 = Math.cos(ry), s1 = Math.sin(ry), c2 = Math.cos(rx), s2 = Math.sin(rx), spread = 1 + out * .75;
-      const q = atoms.map((a, i) => {
-        const m = 1 - Math.pow(1 - clamp((born - i * .045) / 1.5), 4);
-        const x = mix(a.from[0], a.p[0], m) * spread, y = mix(a.from[1], a.p[1], m) * spread * 1.12, z = mix(a.from[2], a.p[2], m) * spread;
-        const X = x * c1 + z * s1, Z0 = z * c1 - x * s1, Y = y * c2 - Z0 * s2, Z = y * s2 + Z0 * c2;
-        const f = 6 / (6 - Z);
-        return { x: cx + X * s * f, y: cy - Y * s * f, z: Z, f, m };
-      });
-      const fade = 1 - out * .9, solid = smooth((born - 1) / 1.1);
-      // keep the face clear: anything in front of it fades away
-      const veil = p => { const dx = (p.x - cx) / (s * .62), dy = (p.y - (cy - s * .42)) / (s * .82); return smooth((dx * dx + dy * dy - .75) / .8); };
-      const lines = (list, color, lw, base) => {
-        for (const [i, j] of list) {
-          const a = q[i], b = q[j], fr = (a.z + b.z) / 2 > .05, g = fr ? F.g : B.g;
-          const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-          g.globalAlpha = base * solid * fade * (fr ? Math.min(veil(a), veil(b), veil(mid)) : 1);
-          g.strokeStyle = color; g.lineWidth = lw;
-          g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-        }
-      };
-      lines(edges, '#59614B', 1.4, .75);
-      lines(octa, '#929b82', 1, .6);
-      q.map((p, i) => i).sort((a, b) => q[a].z - q[b].z).forEach(i => {
-        const p = q[i], a = atoms[i], fr = p.z > .05, g = fr ? F.g : B.g, r = a.r * s * p.f;
-        g.globalAlpha = clamp(p.m * 1.6) * fade * (fr ? veil(p) : .92);
-        g.drawImage(inks[a.k], p.x - r, p.y - r, r * 2, r * 2);
-      });
-    };
   }
 
   /* ---------- Research stage ---------- */
@@ -284,5 +237,5 @@
     };
   }
 
-  window.Lattice = { Cell, Stage, Sea, clamp };
+  window.Lattice = { Stage, Sea, clamp };
 })();

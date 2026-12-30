@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step.
 | --- | --- |
 | `index.html` | All the content |
 | `style.css` | Colours, layout, glass effect, responsive rules |
-| `lattice.js` | The three canvas scenes: portrait unit cell, research stage, surface behind the footer |
+| `lattice.js` | The two canvas scenes: research stage and surface behind the footer |
 | `script.js` | Menu, scroll reveals and the scroll position that drives the scenes |
 
 The crystal scenes are illustrations, not simulation output. Visitors who ask their device for reduced motion get still versions.
